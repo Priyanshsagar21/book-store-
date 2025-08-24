@@ -1,0 +1,17 @@
+<%- include('layout',{body:`
+<h2>Search Books</h2>
+<form action="/search" method="POST">
+    <input type="text" name="title" placeholder="Enter book title">
+    <button type="submit">Search</button>
+</form>
+${books.length>0?`
+<table>
+    <tr><th>Title</th><th>Author</th><th>Price</th></tr>
+    ${books.map(b=>`
+    <tr>
+        <td>${b.title}</td>
+        <td>${b.author}</td>
+        <td>${b.price}</td>
+    </tr>`).join('')}
+</table>`:`<p>No results</p>`}
+`}) %>

@@ -1,0 +1,13 @@
+<%- include('layout',{body:`
+<h2>Book List</h2>
+<table>
+    <tr><th>Title</th><th>Author</th><th>Price</th><th>Action</th></tr>
+    ${books.map(b=>`
+    <tr>
+        <td>${b.title}</td>
+        <td>${b.author}</td>
+        <td>${b.price}</td>
+        <td><a href="/delete/${b._id}">Delete</a></td>
+    </tr>`).join('')}
+</table>
+`}) %>
